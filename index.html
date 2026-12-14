@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>CCM Escape Room – Demo</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <h1>🚪 CCM Escape Room System – Demo</h1>
+
+    <div class="tabs">
+        <div class="tab active" onclick="showTab('tab-game')">🎮 Play Demo Room</div>
+        <div class="tab" onclick="showTab('tab-lock')">🔒 puzzle_lock</div>
+        <div class="tab" onclick="showTab('tab-builder')">🛠 escape_builder</div>
+        <div class="tab" onclick="showTab('tab-code')">📄 How to use</div>
+    </div>
+
+    <!-- TAB 1: Full game demo -->
+    <div id="tab-game" class="tab-content active">
+        <p style="color:#aaa; margin: 0 0 16px; font-size:0.9rem">
+            A complete mini escape room: solve the quiz → get the key → unlock room 2.
+            The inventory HUD (bottom right) updates in real time.
+        </p>
+        <div id="game-area">
+            <div class="puzzle-slot">
+                <h3>Room 1 – The Lab 🔬</h3>
+                <div id="quiz-container"></div>
+            </div>
+            <div id="room2-slot" class="puzzle-slot" style="display:none">
+                <h3>Room 2 – The Safe Room 🔐 <span style="color:#6edc6e; font-size:0.85rem">(Unlocked!)</span></h3>
+                <div id="lock-container"></div>
+            </div>
+        </div>
+        <div id="inventory-container"></div>
+    </div>
+</body>
+</html>
