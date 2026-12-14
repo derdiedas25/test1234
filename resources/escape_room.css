@@ -1,0 +1,17 @@
+/* Styles of ccm.escape_room.js — loaded into the instance's shadow root via [ "ccm.load", … ] */
+
+.er-wrapper { font-family: 'Segoe UI', sans-serif; color: #eee; display: flex; flex-direction: column; gap: 16px; }
+.er-title { margin: 0; color: #b39ddb; font-size: 1.2rem; }
+.er-room { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.12); border-radius: 12px; padding: 16px; transition: opacity 0.3s; }
+.er-room.er-locked { opacity: 0.55; border-style: dashed; }
+.er-room-title { margin: 0 0 12px; color: #b39ddb; font-size: 1.05rem; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.er-room-status { font-size: 0.8rem; font-weight: normal; color: #aaa; }
+.er-room-status.er-status-new { color: #6edc6e; }
+.er-room-body { display: flex; flex-direction: column; gap: 16px; }
+.er-puzzle-title { margin: 0 0 10px; font-size: 0.95rem; color: #ddd; display: flex; align-items: center; gap: 10px; }
+.er-solved { font-size: 0.8rem; color: #6edc6e; font-weight: normal; }
+.er-muted { margin: 0; color: #999; font-size: 0.85rem; }
+.er-error { margin: 0; color: #ff6b6b; font-size: 0.85rem; }
+.er-retry { margin-top: 10px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; color: #f5a623; font-size: 0.88rem; }
+.er-retry button { border: 1px solid #7c5cbf; background: transparent; color: #b39ddb; border-radius: 6px; padding: 5px 12px; cursor: pointer; font-family: inherit; }
+.er-win { text-align: center; padding: 24px; color: #6edc6e; font-size: 1.2rem; font-weight: bold; border: 1px solid rgba(110,220,110,0.4); border-radius: 12px; background: rgba(110,220,110,0.08); }

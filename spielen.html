@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Escape-Room</title>
+  <style>
+    body {
+      margin: 0;
+      background: #0f0f1a;
+      color: #eee;
+      font-family: 'Segoe UI', sans-serif;
+    }
+    main { max-width: 680px; margin: 0 auto; padding: 24px 16px 120px; }
+    .message { color: #aaa; font-size: 0.95rem; }
+    .message.error { color: #ff6b6b; }
+  </style>
+</head>
+<body>
+
+<main>
+  <p id="message" class="message">Escape-Room wird geladen …</p>
+  <div id="game"></div>
+</main>
+
+<script src="https://ccmjs.github.io/ccm/versions/ccm-27.5.0.min.js"></script>
+<script>
+  // Must match the "store" dependency in ccm.escape_room_manager.js
+  const ROOM_STORE = { url: 'https://ccm2.inf.h-brs.de', name: 'escape_room_rooms' };
+
+  function showError(text) {
+    const message = document.getElementById('message');
+    message.textContent = text;
+    message.className = 'message error';
+  }
+
+  window.addEventListener('load', async () => {
+    const key = new URLSearchParams(location.search).get('raum');
+    if (!key) return showError('⚠ In diesem Link fehlt die Angabe des Escape-Rooms. Bitte den Link der Lehrkraft vollständig öffnen.');
+
+    let dataset;
+    try {
+      // one-time read, no further datastore access needed → ccm.get()
+      dataset = await ccm.get(ROOM_STORE, key);
+    } catch (e) {
+      console.error(e);
+      return showError('⚠ Der Escape-Room konnte nicht geladen werden. Bitte die Internetverbindung prüfen und die Seite neu laden.');
+    }
+    if (!dataset || !dataset.escape_room) return showError('⚠ Dieser Escape-Room wurde nicht gefunden. Bitte den Link prüfen.');
+
+    document.title = dataset.escape_room.title || document.title;
+    document.getElementById('message').remove();
+    await ccm.start('./ccm.escape_room.js', {
+      root: document.getElementById('game'),
+      escape_room: dataset.escape_room
+    });
+  });
+</script>
+</body>
+</html>

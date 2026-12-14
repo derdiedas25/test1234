@@ -1,0 +1,48 @@
+/* Styles of ccm.escape_room_manager.js — loaded into the instance's shadow root via [ "ccm.load", … ] */
+
+.erm { font-family: 'Segoe UI', sans-serif; color: #eee; max-width: 900px; }
+.erm-heading { margin: 0 0 6px; color: #b39ddb; font-size: 1.25rem; }
+.erm-intro { margin: 0 0 16px; color: #aaa; font-size: 0.9rem; }
+.erm-muted { margin: 0; color: #999; font-size: 0.85rem; }
+.erm-small { font-size: 0.8rem; color: #999; margin: 0 0 8px; }
+.erm-error { color: #ff6b6b; }
+.erm-ok { color: #6edc6e; }
+
+.erm-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.erm-create { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 16px; font-size: 0.9rem; color: #ccc; }
+.erm-select { background: #1a1a2e; color: #eee; border: 1px solid #4a4a8a; border-radius: 6px; padding: 6px 10px; font-family: inherit; font-size: 0.88rem; max-width: 100%; }
+
+.erm-btn {
+  border: 1px solid #7c5cbf; background: transparent; color: #b39ddb;
+  border-radius: 6px; padding: 6px 14px; font-size: 0.85rem; cursor: pointer; font-family: inherit;
+  text-decoration: none; display: inline-block;
+}
+.erm-btn:hover:not(:disabled) { background: rgba(124,92,191,0.15); }
+.erm-btn:disabled { opacity: 0.5; cursor: wait; }
+.erm-btn-primary { background: #7c5cbf; color: #fff; }
+.erm-btn-primary:hover:not(:disabled) { background: #6a4bad; }
+.erm-btn-danger { background: #c62828; border-color: #c62828; color: #fff; }
+.erm-btn-danger:hover:not(:disabled) { background: #b71c1c; }
+.erm-btn-danger-outline { border-color: #e57373; color: #ef9a9a; }
+.erm-btn-danger-outline:hover:not(:disabled) { background: rgba(229,115,115,0.12); }
+
+.erm-notice { margin: 0 0 12px; padding: 8px 12px; border-radius: 6px; background: rgba(110,220,110,0.08); border: 1px solid rgba(110,220,110,0.35); color: #6edc6e; font-size: 0.88rem; }
+.erm-notice.erm-error { background: rgba(255,107,107,0.08); border-color: rgba(255,107,107,0.4); color: #ff6b6b; }
+
+.erm-list { display: flex; flex-direction: column; gap: 12px; margin-bottom: 16px; }
+.erm-card { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.12); border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; }
+.erm-card-title { margin: 0 0 4px; color: #eee; font-size: 1.02rem; }
+[hidden] { display: none !important; }
+.erm-card-extra { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 10px; display: flex; flex-direction: column; gap: 8px; }
+.erm-warning { margin: 0; color: #f5c26b; font-size: 0.88rem; }
+
+.erm-link-panel { display: flex; flex-direction: column; gap: 6px; }
+.erm-link-input { flex: 1; min-width: 260px; background: #1a1a2e; color: #eee; border: 1px solid #4a4a8a; border-radius: 6px; padding: 6px 10px; font-family: 'Courier New', monospace; font-size: 0.8rem; }
+.erm-link-editor { margin-bottom: 14px; padding: 12px 14px; border: 1px solid rgba(110,220,110,0.4); border-radius: 10px; background: rgba(110,220,110,0.05); }
+
+.erm-toolbar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 14px; }
+.erm-status { font-size: 0.88rem; color: #aaa; }
+.erm-leave-warning { margin-bottom: 14px; padding: 12px 14px; border: 1px solid #f5a623; border-radius: 10px; background: rgba(245,166,35,0.08); color: #f5c26b; font-size: 0.9rem; }
+.erm-leave-warning p { margin: 0 0 10px; }
+.erm-builder { background: #fff; border-radius: 12px; padding: 16px; }
+.erm-game { max-width: 640px; }

@@ -1,0 +1,179 @@
+[
+  {
+    "id": "leer",
+    "label": "Leerer Escape-Room",
+    "escape_room": {
+      "title": "Neuer Escape-Room",
+      "start_room": "",
+      "rooms": []
+    }
+  },
+  {
+    "id": "demo",
+    "label": "Vorlage: Flucht aus dem Chemielabor (vollständig verknüpft)",
+    "escape_room": {
+      "title": "Flucht aus dem Chemielabor",
+      "start_room": "room1",
+      "rooms": [
+        {
+          "id": "room1",
+          "title": "Raum 1 – Das Labor 🔬",
+          "puzzles": [
+            {
+              "id": "quiz1",
+              "type": "quiz",
+              "title": "Chemie-Quiz",
+              "component": "https://ccmjs.github.io/akless-components/quiz/versions/ccm.quiz-4.3.0.js",
+              "config": {
+                "questions": [
+                  {
+                    "text": "Was ist die chemische Formel von Wasser?",
+                    "input": "radio",
+                    "answers": [
+                      { "text": "H₂O", "correct": true },
+                      { "text": "CO₂" },
+                      { "text": "NaCl" }
+                    ]
+                  },
+                  {
+                    "text": "Bei welcher Temperatur siedet Wasser auf Meereshöhe?",
+                    "input": "radio",
+                    "answers": [
+                      { "text": "90 °C" },
+                      { "text": "100 °C", "correct": true },
+                      { "text": "110 °C" }
+                    ]
+                  }
+                ],
+                "feedback": true,
+                "progress_bar": true,
+                "placeholder": {
+                  "prefix": "Frage",
+                  "cancel": "Abbrechen",
+                  "prev": "Zurück",
+                  "submit": "Prüfen",
+                  "next": "Weiter",
+                  "correct": "Richtige Lösung: ",
+                  "finish": "Fertig"
+                }
+              },
+              "reward": { "id": "key1", "name": "Laborschlüssel", "icon": "🔑" },
+              "required_score": 0.5,
+              "unlocks": [ "room2" ]
+            }
+          ]
+        },
+        {
+          "id": "room2",
+          "title": "Raum 2 – Der Tresorraum 🔐",
+          "puzzles": [
+            {
+              "id": "lock1",
+              "type": "puzzle_lock",
+              "title": "Der Tresor",
+              "component": "./ccm.puzzle_lock.js",
+              "config": {
+                "solution": [ 3, 7, 2 ],
+                "description": "Der Tresor ist verschlossen. Beantworte die Chemie-Fragen, um die Kombination zu finden.",
+                "clues": [
+                  "Welche Ordnungszahl hat Lithium (Li)?",
+                  "Welche Ordnungszahl hat Stickstoff (N)?",
+                  "Welche Ordnungszahl hat Helium (He)?"
+                ],
+                "hint": "Li → 3, N → 7, He → 2",
+                "max_attempts": 3
+              },
+              "reward": { "id": "trophy", "name": "Pokal", "icon": "🏆" },
+              "required_score": 1,
+              "unlocks": []
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "thinkaloud",
+    "label": "Think-Aloud-Ausgangslage (Raum 2 noch nicht verknüpft)",
+    "escape_room": {
+      "title": "Flucht aus dem Chemielabor",
+      "start_room": "room1",
+      "rooms": [
+        {
+          "id": "room1",
+          "title": "Raum 1 – Das Labor 🔬",
+          "puzzles": [
+            {
+              "id": "quiz1",
+              "type": "quiz",
+              "title": "Chemie-Quiz",
+              "component": "https://ccmjs.github.io/akless-components/quiz/versions/ccm.quiz-4.3.0.js",
+              "config": {
+                "questions": [
+                  {
+                    "text": "Was ist die chemische Formel von Wasser?",
+                    "input": "radio",
+                    "answers": [
+                      { "text": "H₂O", "correct": true },
+                      { "text": "CO₂" },
+                      { "text": "NaCl" }
+                    ]
+                  },
+                  {
+                    "text": "Bei welcher Temperatur siedet Wasser auf Meereshöhe?",
+                    "input": "radio",
+                    "answers": [
+                      { "text": "90 °C" },
+                      { "text": "100 °C", "correct": true },
+                      { "text": "110 °C" }
+                    ]
+                  }
+                ],
+                "feedback": true,
+                "progress_bar": true,
+                "placeholder": {
+                  "prefix": "Frage",
+                  "cancel": "Abbrechen",
+                  "prev": "Zurück",
+                  "submit": "Prüfen",
+                  "next": "Weiter",
+                  "correct": "Richtige Lösung: ",
+                  "finish": "Fertig"
+                }
+              },
+              "reward": { "id": "key1", "name": "Laborschlüssel", "icon": "🔑" },
+              "required_score": 0.5,
+              "unlocks": []
+            }
+          ]
+        },
+        {
+          "id": "room2",
+          "title": "Raum 2 – Der Tresorraum 🔐",
+          "puzzles": [
+            {
+              "id": "lock1",
+              "type": "puzzle_lock",
+              "title": "Der Tresor",
+              "component": "./ccm.puzzle_lock.js",
+              "config": {
+                "solution": [ 3, 7, 2 ],
+                "description": "Der Tresor ist verschlossen. Beantworte die Chemie-Fragen, um die Kombination zu finden.",
+                "clues": [
+                  "Welche Ordnungszahl hat Lithium (Li)?",
+                  "Welche Ordnungszahl hat Stickstoff (N)?",
+                  "Welche Ordnungszahl hat Helium (He)?"
+                ],
+                "hint": "Li → 3, N → 7, He → 2",
+                "max_attempts": 3
+              },
+              "reward": { "id": "trophy", "name": "Pokal", "icon": "🏆" },
+              "required_score": 1,
+              "unlocks": []
+            }
+          ]
+        }
+      ]
+    }
+  }
+]
