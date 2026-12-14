@@ -1,6 +1,6 @@
 /**
  * @overview ccmjs-based web component for managing many escape rooms
- * @author
+ * @author 
  * @license MIT License
  * @version 1.0.0
  *
