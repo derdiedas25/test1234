@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>CCM Escape Room – Demo</title>
+  <style>
+    body {
+      margin: 0;
+      background: #0f0f1a;
+      color: #eee;
+      font-family: 'Segoe UI', sans-serif;
+    }
+    h1 { color: #b39ddb; padding: 20px; margin: 0; font-size: 1.4rem; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 4px; padding: 0 20px 16px; }
+    .tab {
+      padding: 8px 18px;
+      border-radius: 8px 8px 0 0;
+      cursor: pointer;
+      background: rgba(255,255,255,0.07);
+      color: #aaa;
+      border: 1px solid rgba(255,255,255,0.1);
+      font-size: 0.9rem;
+    }
+    .tab.active { background: #7c5cbf; color: #fff; border-color: #7c5cbf; }
+    .tab-content { display: none; padding: 20px; }
+    .tab-content.active { display: block; }
+    .intro { color: #aaa; margin: 0 0 16px; font-size: 0.9rem; max-width: 720px; }
+    .code { background:#1a1a2e; padding:16px; border-radius:8px; font-size:0.8rem; overflow:auto; border:1px solid #333; color:#ccc; }
+    #tab-code h4 { color: #7c5cbf; }
+    #tab-code p { color: #ccc; font-size: 0.88rem; }
+  </style>
+</head>
+<body>
+
+<h1>🚪 CCM Escape Room System – Demo</h1>
+
+<div class="tabs">
+  <div class="tab active" onclick="showTab('tab-rooms')">🛠 Escape-Rooms</div>
+  <div class="tab" onclick="showTab('tab-lock')">🔒 puzzle_lock</div>
+  <div class="tab" onclick="showTab('tab-cloze')">📖 puzzle_cloze</div>
+  <div class="tab" onclick="showTab('tab-riddle')">🧩 puzzle_riddle</div>
+  <div class="tab" onclick="showTab('tab-sequence')">🔢 puzzle_sequence</div>
+  <div class="tab" onclick="showTab('tab-cipher')">🔐 puzzle_cipher</div>
+  <div class="tab" onclick="showTab('tab-wire')">🔌 puzzle_wire</div>
+  <div class="tab" onclick="showTab('tab-code')">📄 Einbindung</div>
+</div>
+
+<!-- Escape-Rooms: list, create, edit, test, share, delete (ccm.escape_room_manager.js) -->
+<div id="tab-rooms" class="tab-content active">
+  <div id="manager"></div>
+</div>
+
+<!-- Standalone puzzle demos -->
+<div id="tab-cloze" class="tab-content">
+  <p class="intro">Einzeldemo von <code>puzzle_cloze</code>. Fülle alle Lücken korrekt aus.</p>
+  <div id="cloze-demo"></div>
+</div>
+
+<div id="tab-riddle" class="tab-content">
+  <p class="intro">Einzeldemo von <code>puzzle_riddle</code>. Löse das Rätsel!</p>
+  <div id="riddle-demo"></div>
+</div>
+
+<div id="tab-sequence" class="tab-content">
+  <p class="intro">Einzeldemo von <code>puzzle_sequence</code>. Merke dir die Farbfolge und wiederhole sie.</p>
+  <div id="sequence-demo"></div>
+</div>
+
+<div id="tab-cipher" class="tab-content">
+  <p class="intro">Einzeldemo von <code>puzzle_cipher</code>. Entschlüssle die Caesar-Verschlüsselung!</p>
+  <div id="cipher-demo"></div>
+</div>
+
+<div id="tab-wire" class="tab-content">
+  <p class="intro">Einzeldemo von <code>puzzle_wire</code>. Verbinde jedes Kabel mit dem richtigen Anschluss.</p>
+  <div id="wire-demo"></div>
+</div>
+
+<div id="tab-lock" class="tab-content">
+  <p class="intro">Einzeldemo von <code>puzzle_lock</code>. Lösung: <strong>3 – 7 – 2</strong></p>
+  <div id="lock-demo"></div>
+</div>
+
+<!-- Einbindung -->
+<div id="tab-code" class="tab-content">
+  <div style="max-width: 760px;">
+    <h3 style="color:#b39ddb">Einbindung</h3>
+    <p>
+      Alle Bausteine sind ccm-Komponenten. Was eine Komponente braucht, steht als Abhängigkeit in ihrer
+      Konfiguration; ccm löst diese Abhängigkeiten auf, bevor die Instanz startet.
+    </p>
+
+    <h4>1. Verwaltung starten (diese Seite) – <code>ccm.start()</code></h4>
+    <pre class="code">
+ccm.start('./ccm.escape_room_manager.js', {
+  root: document.getElementById('manager'),
+  open: '&lt;key&gt;'                                  // optional: Raum direkt im Editor öffnen
+});</pre>
+
+    <h4>2. Abhängigkeiten der Verwaltung – <code>ccm.store</code>, <code>ccm.load</code>, <code>ccm.component</code></h4>
+    <pre class="code">
+config: {
+  store:     ['ccm.store', { url: 'https://ccm2.inf.h-brs.de', name: 'escape_room_rooms' }],
+  templates: ['ccm.load', { url: './resources/vorlagen.json', method: 'get' }],
+  builder:   ['ccm.component', './ccm.escape_builder.js'],
+  player:    ['ccm.component', './ccm.escape_room.js'],
+  css:       ['ccm.load', './resources/escape_room_manager.css']   // landet im Shadow DOM
+}
+
+// Verwalten (ein Datensatz pro Escape-Room):
+await this.store.get({});                                  // alle Escape-Rooms auflisten
+await this.store.set({ key, title, escape_room });         // anlegen / speichern
+await this.store.del(key);                                 // löschen
+
+// Editor und Testlauf aus den Komponenten-Abhängigkeiten:
+await this.builder.start({ root, escape_room, onfinish: (_, config) => save(config) });
+await this.player.start({ root, escape_room });</pre>
+
+    <h4>3. Spieler – <code>ccm.component</code>, <code>ccm.instance</code>, <code>ccm.start</code></h4>
+    <pre class="code">
+config: {
+  logic:     ['ccm.component', './ccm.escape_logic.js'],
+  inventory: ['ccm.component', './ccm.inventory.js'],
+  css:       ['ccm.load', './resources/escape_room.css']
+}
+
+const logic = await this.logic.instance({ escape_room });  // Spiellogik ohne eigene Oberfläche
+await this.inventory.start({ root: hud, logic });
+
+// für jedes Rätsel eines freigeschalteten Raums (Komponenten-URL kommt aus den Daten):
+await this.ccm.start(puzzle.component, {
+  ...puzzle.config,
+  root: slot,
+  onfinish: logic.createPuzzleHandler(puzzle.id)
+});
+
+// weitere Räume öffnen, sobald die Spiellogik sie freischaltet:
+logic.subscribe((state, event_type, data) => {
+  if (event_type === 'room_unlocked') openRoom(data.room_id);
+});</pre>
+
+    <h4>4. Schülerseite <code>spielen.html?raum=&lt;key&gt;</code> – <code>ccm.get()</code></h4>
+    <pre class="code">
+const dataset = await ccm.get({ url: 'https://ccm2.inf.h-brs.de', name: 'escape_room_rooms' }, key);
+await ccm.start('./ccm.escape_room.js', { root, escape_room: dataset.escape_room });</pre>
+
+    <h4>5. Aufbau der Raumdefinition</h4>
+    <pre class="code">
+{
+  title: "Flucht aus dem Chemielabor",
+  start_room: "room1",
+  rooms: [
+    {
+      id: "room1",
+      title: "Das Labor",
+      puzzles: [
+        {
+          id: "quiz1",
+          type: "quiz",
+          component: "https://ccmjs.github.io/akless-components/quiz/...",
+          config: { questions: [ ... ] },          // wird 1:1 an die Rätselkomponente übergeben
+          reward:  { id: "key1", name: "Laborschlüssel", icon: "🔑" },
+          required_score: 0.5,
+          unlocks: [ "room2" ]                      // Freischaltung
+        }
+      ]
+    }
+  ]
+}</pre>
+
+    <h4>6. Neue Rätseltypen</h4>
+    <p>
+      Jede ccm-Komponente, die über <code>onfinish</code> ein Ergebnis meldet
+      (<code>{ solved }</code>, <code>{ correct, total }</code> oder <code>{ details }</code>),
+      kann als Rätsel verwendet werden. Sie wird nur in <code>puzzle_types</code> des Editors eingetragen;
+      Spiellogik, Spieler und Verwaltung bleiben unverändert.
+    </p>
+  </div>
+</div>
+
+<!-- Load CCM framework -->
+<script src="https://ccmjs.github.io/ccm/versions/ccm-27.5.0.min.js"></script>
+<script>
+  function showTab(id) {
+    document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('.tab').forEach(el => el.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    // Find the button by its onclick attribute — order-independent
+    document.querySelectorAll('.tab').forEach(tab => {
+      if (tab.getAttribute('onclick') === `showTab('${id}')`) {
+        tab.classList.add('active');
+      }
+    });
+  }
+
+  // ── Escape-room management (list, create, edit, test, share, delete) ─────
+  // ?bearbeiten=<key> opens that escape room in the editor right away
+  async function startManager() {
+    await ccm.start('./ccm.escape_room_manager.js', {
+      root: document.getElementById('manager'),
+      open: new URLSearchParams(location.search).get('bearbeiten') || undefined
+    });
+  }
+
+  // ── Standalone puzzle demos ───────────────────────────────────────────────
+  async function startClozeDemo() {
+    await ccm.start('./ccm.puzzle_cloze.js', {
+      root: document.getElementById('cloze-demo'),
+      text: "The speed of light is approximately [[299792458]] metres per second. Einstein's famous equation is E = [[mc2]]. The powerhouse of the cell is the [[mitochondria]].",
+      description: "Fill in the blanks with the correct scientific facts.",
+      required_score: 1,
+      max_attempts: 3,
+      hint: "Speed of light · E=mc² · mitochondria",
+      sound: true,
+      onfinish: (results) => {
+        console.log('Cloze result:', results);
+      }
+    });
+  }
+
+  async function startRiddleDemo() {
+    await ccm.start('./ccm.puzzle_riddle.js', {
+      root: document.getElementById('riddle-demo'),
+      riddle: "I have cities, but no houses live there. I have mountains, but no trees grow there. I have water, but no fish swim there. I have roads, but no cars drive there. What am I?",
+      answers: ["a map", "map"],
+      description: "Read the riddle carefully and type your answer.",
+      max_attempts: 3,
+      hint: "Cartographers use it.",
+      sound: true,
+      onfinish: (results) => console.log('Riddle result:', results)
+    });
+  }
+
+  async function startSequenceDemo() {
+    await ccm.start('./ccm.puzzle_sequence.js', {
+      root: document.getElementById('sequence-demo'),
+      buttons: [
+        { label: "🔴", color: "#e53935" },
+        { label: "🟡", color: "#f9a825" },
+        { label: "🟢", color: "#43a047" },
+        { label: "🔵", color: "#1e88e5" }
+      ],
+      sequence: [0, 2, 1, 3, 0, 3],
+      description: "Watch the flashing sequence, then repeat it in the same order.",
+      max_attempts: 3,
+      hint: "Red → Green → Yellow → Blue → Red → Blue",
+      sound: true,
+      onfinish: (results) => console.log('Sequence result:', results)
+    });
+  }
+
+  async function startCipherDemo() {
+    await ccm.start('./ccm.puzzle_cipher.js', {
+      root: document.getElementById('cipher-demo'),
+      message: "Meet me at midnight by the old bridge",
+      shift: 9,
+      description: "The spy left an encrypted note. Can you decode it?",
+      show_alphabet: true,
+      max_attempts: 3,
+      hint: "The shift is the square of 3.",
+      sound: true,
+      onfinish: (results) => console.log('Cipher result:', results)
+    });
+  }
+
+  async function startWireDemo() {
+    await ccm.start('./ccm.puzzle_wire.js', {
+      root: document.getElementById('wire-demo'),
+      pairs: [
+        { left: "🔴 Power",    right: "Terminal 1" },
+        { left: "🔵 Data",     right: "Terminal 3" },
+        { left: "🟢 Ground",   right: "Terminal 2" },
+        { left: "🟡 Signal",   right: "Terminal 4" }
+      ],
+      description: "Restore the circuit: connect each wire to its correct terminal.",
+      max_attempts: 3,
+      hint: "Power→1, Ground→2, Data→3, Signal→4",
+      sound: true,
+      onfinish: (results) => console.log('Wire result:', results)
+    });
+  }
+
+  async function startLockDemo() {
+    await ccm.start('./ccm.puzzle_lock.js', {
+      root: document.getElementById('lock-demo'),
+      solution: [3, 7, 2],
+      description: "Beantworte die Chemie-Fragen, um den dreistelligen Code zu finden.",
+      clues: [
+        "Welche Ordnungszahl hat Lithium (Li)?",
+        "Welche Ordnungszahl hat Stickstoff (N)?",
+        "Welche Ordnungszahl hat Helium (He)?"
+      ],
+      max_attempts: 5,
+      hint: "Li → 3, N → 7, He → 2",
+      sound: true,
+      onfinish: (results) => {
+        console.log('Lock result:', results);
+      }
+    });
+  }
+
+  window.addEventListener('load', () => {
+    startManager().catch(console.error);
+    startClozeDemo().catch(console.error);
+    startRiddleDemo().catch(console.error);
+    startSequenceDemo().catch(console.error);
+    startCipherDemo().catch(console.error);
+    startWireDemo().catch(console.error);
+    startLockDemo().catch(console.error);
+  });
+</script>
+</body>
+</html>
